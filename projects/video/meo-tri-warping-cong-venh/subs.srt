@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:05,175
+In cả chục tiếng đồng hồ, gần xong thì đáy bị cong vút lên làm hỏng cả mẫu?
+
+2
+00:00:05,125 --> 00:00:07,700
+Đây là lỗi Warping kinh điển!
+
+3
+00:00:07,700 --> 00:00:11,850
+Do nhựa nguội quá nhanh gây co ngót và tự giật bong khỏi mặt bàn.
+
+4
+00:00:11,850 --> 00:00:13,925
+Cách trị dứt điểm nè:
+
+5
+00:00:13,925 --> 00:00:18,625
+Đầu tiên, rửa sạch bàn in bằng nước rửa chén để loại bỏ dầu vân tay.
+
+6
+00:00:18,625 --> 00:00:24,312
+Sau đó vào slicer bật thêm viền Brim từ 5 đến 8 ly và tăng nhiệt bàn thêm 5 độ.
+
+7
+00:00:24,312 --> 00:00:29,950
+Đặc biệt, nhớ che chắn, tuyệt đối không để quạt gió hay máy lạnh phả thẳng vào máy in nhé!
+
+8
+00:00:29,950 --> 00:00:33,925
+Cần tra cứu thêm mẹo in hoặc in mẫu chuẩn nét không lo hỏng?
+
+9
+00:00:33,925 --> 00:00:36,800
+Ghé ngay BaSa3D chấm com nhé!
+

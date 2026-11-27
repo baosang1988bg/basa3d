@@ -24,6 +24,8 @@ export default tseslint.config(
       'cloned-targets/**',
       // Local scratch/debug scripts — not production code.
       'scratch/**',
+      // Video marketing scripts & offline assets — not Next.js app code.
+      'projects/**',
       // Catalog pipeline Python scripts — not TypeScript.
       'tools/catalog/**',
     ],

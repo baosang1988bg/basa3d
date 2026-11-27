@@ -1,0 +1,7 @@
+In cả chục tiếng đồng hồ, gần xong thì đáy bị cong vút lên làm hỏng cả mẫu?
+Đây là lỗi Warping kinh điển! Do nhựa nguội quá nhanh gây co ngót và tự giật bong khỏi mặt bàn.
+Cách trị dứt điểm nè:
+Đầu tiên, rửa sạch bàn in bằng nước rửa chén để loại bỏ dầu vân tay.
+Sau đó vào slicer bật thêm viền Brim từ 5 đến 8 ly và tăng nhiệt bàn thêm 5 độ.
+Đặc biệt, nhớ che chắn, tuyệt đối không để quạt gió hay máy lạnh phả thẳng vào máy in nhé!
+Cần tra cứu thêm mẹo in hoặc in mẫu chuẩn nét không lo hỏng? Ghé ngay BaSa3D chấm com nhé!

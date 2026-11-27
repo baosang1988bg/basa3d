@@ -1,0 +1,13 @@
+file 'scene1_hook.png'
+duration 5.10
+file 'scene2_cause.png'
+duration 6.75
+file 'scene3_step1.png'
+duration 6.75
+file 'scene4_step2.png'
+duration 5.70
+file 'scene5_step3.png'
+duration 5.60
+file 'scene6_cta.png'
+duration 6.90
+file 'scene6_cta.png'

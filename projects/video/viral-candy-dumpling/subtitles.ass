@@ -1,0 +1,28 @@
+[Script Info]
+Title: BaSa3D Candy Dumpling Clicker
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ProductTitle,Arial,30,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.0,1.5,8,30,30,90,1
+Style: Subtitle,Arial,23,&H00FFFFFF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,2.8,1.2,2,40,40,110,1
+Style: Watermark,Arial,18,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2.0,1.0,2,30,30,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+; Watermark bottom
+Dialogue: 0,0:00:00.00,0:00:15.70,Watermark,,0,0,0,,{\c&H00D7FF&}BaSaIn3D.com{\c&HFFFFFF&} • In 3D & Báo Giá Tức Thì
+
+; Top Static Product Name
+Dialogue: 1,0:00:00.00,0:00:15.70,ProductTitle,,0,0,0,,{\c&H00FFFF&}BÁNH BAO CLICKER{\c} • MẪU HOT TREND
+
+; Compact Subtitles
+Dialogue: 2,0:00:00.10,0:00:04.00,Subtitle,,0,0,0,,Mẫu {\c&H00FFFF&}Bánh Bao Kẹo Clicker{\c} đang cực hot tuần này!
+Dialogue: 2,0:00:04.00,0:00:08.00,Subtitle,,0,0,0,,In 3D đa màu siêu nét, {\c&H00FFFF&}nút phím cơ gõ tanh tách{\c} đã tai.
+Dialogue: 2,0:00:08.00,0:00:11.00,Subtitle,,0,0,0,,Lắp ráp siêu nhanh, để bàn làm việc {\c&H00FFFF&}xả stress cực cuốn{\c}.
+Dialogue: 2,0:00:11.00,0:00:15.70,Subtitle,,0,0,0,,{\c&H00FFFF&}Bạn muốn in mẫu nào?{\c} Comment hoặc ghé BaSaIn3D.com nhé!

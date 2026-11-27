@@ -1,0 +1,35 @@
+[Script Info]
+Title: BaSa3D Pop Animated Subtitles
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Header,Arial,38,&H0000FFFF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,4.0,2,8,25,25,120,1
+Style: Subtitle,Arial,36,&H00FFFFFF,&H000000FF,&H00000000,&HD0000000,-1,0,0,0,100,100,0,0,1,4.5,2.5,2,30,30,175,1
+Style: Watermark,Arial,22,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,2.5,1,2,30,30,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+; Watermark
+Dialogue: 0,0:00:00.00,0:00:27.60,Watermark,,0,0,0,,{\c&H00D7FF&}BaSaIn3D.com{\c&HFFFFFF&} • In 3D & Báo Giá Tức Thì
+
+; Headers with pop animation
+Dialogue: 1,0:00:00.10,0:00:06.33,Header,,0,0,0,,{\t(0,180,\fscx110\fscy110)\t(180,320,\fscx100\fscy100)}{\c&H00FFFF&}★ ĐỒ CHƠI XẢ STRESS CỰC TREND ★
+Dialogue: 1,0:00:06.33,0:00:11.39,Header,,0,0,0,,{\t(0,180,\fscx110\fscy110)\t(180,320,\fscx100\fscy100)}{\c&H0055FF&}★ LÕI SWITCH PHÍM CƠ THẬT 100% ★
+Dialogue: 1,0:00:11.39,0:00:16.57,Header,,0,0,0,,{\t(0,180,\fscx110\fscy110)\t(180,320,\fscx100\fscy100)}{\c&H00FF55&}★ LẮP RÁP CỰC DỄ TRONG VÀI GIÂY ★
+Dialogue: 1,0:00:16.57,0:00:21.89,Header,,0,0,0,,{\t(0,180,\fscx110\fscy110)\t(180,320,\fscx100\fscy100)}{\c&H00FFFF&}★ SẢN XUẤT TẠI XƯỞNG BASA3D ★
+Dialogue: 1,0:00:21.89,0:00:27.60,Header,,0,0,0,,{\t(0,180,\fscx110\fscy110)\t(180,320,\fscx100\fscy100)}{\c&H00D7FF&}★ ĐẶT IN NGAY TẠI: BASAIN3D.COM ★
+
+; Subtitles with pop animation and neon highlights
+Dialogue: 2,0:00:00.10,0:00:02.24,Subtitle,,0,0,0,,{\t(0,150,\fscx110\fscy110)\t(150,300,\fscx100\fscy100)}Bạn đang căng thẳng khi làm việc?
+Dialogue: 2,0:00:02.24,0:00:06.33,Subtitle,,0,0,0,,{\t(0,150,\fscx110\fscy110)\t(150,300,\fscx100\fscy100)}Bấm thử em {\c&H00FFFF&}Emoji siêu đáng yêu{\c} này đi,\n{\c&H00FFFF&}bao đã tai luôn!{\c}
+Dialogue: 2,0:00:06.33,0:00:11.39,Subtitle,,0,0,0,,{\t(0,150,\fscx110\fscy110)\t(150,300,\fscx100\fscy100)}Nhìn vui nhộn vậy thôi, nhưng bên trong\nlà {\c&H00FFFF&}nút bấm phím cơ thật 100%{\c}, gõ nảy tanh tách!
+Dialogue: 2,0:00:11.39,0:00:16.57,Subtitle,,0,0,0,,{\t(0,150,\fscx110\fscy110)\t(150,300,\fscx100\fscy100)}Từng chi tiết được in 3D chuẩn xác,\n{\c&H00FFFF&}lắp ráp chỉ mất vài giây{\c} là xong!
+Dialogue: 2,0:00:16.57,0:00:21.89,Subtitle,,0,0,0,,{\t(0,150,\fscx110\fscy110)\t(150,300,\fscx100\fscy100)}Toàn bộ được sản xuất bằng nhựa cao cấp tại {\c&H00FFFF&}xưởng BaSa3D{\c},\nbề mặt bóng mịn, bền bỉ cực kỳ.
+Dialogue: 2,0:00:21.89,0:00:24.49,Subtitle,,0,0,0,,{\t(0,150,\fscx110\fscy110)\t(150,300,\fscx100\fscy100)}Vừa làm móc khóa vừa xả stress cực cuốn.
+Dialogue: 2,0:00:24.49,0:00:27.55,Subtitle,,0,0,0,,{\t(0,150,\fscx110\fscy110)\t(150,300,\fscx100\fscy100)}{\c&H00FFFF&}Ghé ngay BaSaIn3D.com để đặt in ngay nhé!{\c}

@@ -44,7 +44,7 @@ function safeFileName(text: string): string {
 }
 
 export default function KeychainGeneratorWorkbench() {
-  const [text, setText] = useState('BaSa3D');
+  const [text, setText] = useState('BaSaIn3D');
   const [fontSizeMm, setFontSizeMm] = useState(11);
   const [letterSpacing, setLetterSpacing] = useState(1);
   const [textThicknessMm, setTextThicknessMm] = useState(1.2);

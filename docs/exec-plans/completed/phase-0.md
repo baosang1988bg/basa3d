@@ -13,7 +13,7 @@ cần migrate.
 ## Quyết định đã chốt
 
 - **Brand:** BaSa3D.
-- **Domain:** hướng tới `basa3d.com`, chưa mua (chưa cần gấp).
+- **Domain:** hướng tới `basain3d.com`, chưa mua (chưa cần gấp).
 - **Dữ liệu cũ:** Google Sheet hiện tại không có data thật → bỏ toàn bộ bước
   "chuẩn hoá dữ liệu cũ" / "đối chiếu Sheet vs DB" khỏi Phase 0.
 - **Product type:** chỉ dùng hai giá trị `READY_STOCK` và `MADE_TO_ORDER` trên
@@ -64,14 +64,14 @@ công thức này để báo giá thật cho khách.
 ## Risks
 - Công thức tính giá đề xuất chưa được kiểm chứng bằng đơn thật, có thể phải
   điều chỉnh sau vài đơn đầu tiên.
-- Chưa mua domain `basa3d.com` — nếu quan tâm giữ tên, nên kiểm tra/đăng ký
+- Chưa mua domain `basain3d.com` — nếu quan tâm giữ tên, nên kiểm tra/đăng ký
   sớm để tránh bị người khác mua trước.
 
 ## Checklist
 
 ### Quyết định nghiệp vụ
 - [x] Chốt brand name (BaSa3D)
-- [x] Chốt hướng domain (basa3d.com, chưa mua)
+- [x] Chốt hướng domain (basain3d.com, chưa mua)
 - [x] Xác nhận không có dữ liệu Google Sheet cũ cần migrate
 - [x] Chốt product type: `READY_STOCK`, `MADE_TO_ORDER` (bỏ `CUSTOM` khỏi
       product_type, dùng custom_requests riêng)

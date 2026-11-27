@@ -1,0 +1,31 @@
+[Script Info]
+Title: BaSa3D Clean TikTok Style
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ProductTitle,Arial,30,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.0,1.5,8,30,30,90,1
+Style: Subtitle,Arial,23,&H00FFFFFF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,2.8,1.2,2,40,40,110,1
+Style: Watermark,Arial,18,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2.0,1.0,2,30,30,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+; Watermark (Bottom edge)
+Dialogue: 0,0:00:00.00,0:00:27.60,Watermark,,0,0,0,,{\c&H00D7FF&}BaSaIn3D.com{\c&HFFFFFF&} • In 3D & Báo Giá Tức Thì
+
+; Top Static Product Name - Completely steady throughout the entire video!
+Dialogue: 1,0:00:00.00,0:00:27.60,ProductTitle,,0,0,0,,{\c&H00FFFF&}EMOJI CLICKER{\c} • PHÍM CƠ IN 3D
+
+; Compact, Non-intrusive Subtitles
+Dialogue: 2,0:00:00.10,0:00:02.24,Subtitle,,0,0,0,,Bạn đang căng thẳng khi làm việc?
+Dialogue: 2,0:00:02.24,0:00:06.33,Subtitle,,0,0,0,,Bấm thử em {\c&H00FFFF&}Emoji đáng yêu{\c} này đi, bao đã tai luôn!
+Dialogue: 2,0:00:06.33,0:00:11.39,Subtitle,,0,0,0,,Bên trong là {\c&H00FFFF&}nút bấm phím cơ thật 100%{\c}, gõ nảy tanh tách!
+Dialogue: 2,0:00:11.39,0:00:16.57,Subtitle,,0,0,0,,Từng chi tiết được in 3D chuẩn xác, {\c&H00FFFF&}lắp ráp chỉ mất vài giây{\c}!
+Dialogue: 2,0:00:16.57,0:00:21.89,Subtitle,,0,0,0,,Sản xuất bằng nhựa cao cấp tại {\c&H00FFFF&}xưởng BaSa3D{\c}, bề mặt bóng mịn bền bỉ.
+Dialogue: 2,0:00:21.89,0:00:24.49,Subtitle,,0,0,0,,Vừa làm móc khóa vừa xả stress cực cuốn.
+Dialogue: 2,0:00:24.49,0:00:27.55,Subtitle,,0,0,0,,{\c&H00FFFF&}Ghé ngay BaSaIn3D.com để đặt in nhé!{\c}

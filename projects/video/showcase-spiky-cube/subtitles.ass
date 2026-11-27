@@ -1,0 +1,27 @@
+[Script Info]
+Title: Spiky Cube Clicker TikTok
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TopTitle,Arial,38,&H0000FFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,3.5,1.5,8,40,40,140,1
+Style: Subtitle,Arial,34,&H00FFFFFF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,3.0,1.2,2,60,60,180,1
+Style: Watermark,Arial,26,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2.0,1.0,2,40,40,80,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+; Watermark
+Dialogue: 0,0:00:00.00,0:00:10.50,Watermark,,0,0,0,,{\c&H00D7FF&}BaSaIn3D.com{\c&HFFFFFF&} • In 3D & Báo Giá Nhanh
+
+; Static Top Product Name (không đổi, không nhảy)
+Dialogue: 1,0:00:00.00,0:00:10.50,TopTitle,,0,0,0,,SPIKY CUBE CLICKER • MẪU IN 3D HOT
+
+; Compact Subtitles
+Dialogue: 2,0:00:00.10,0:00:03.50,Subtitle,,0,0,0,,Khối {\c&H00FFFF&}Lập Phương Gai Clicker{\c} in 3D siêu ngầu!
+Dialogue: 2,0:00:03.50,0:00:06.80,Subtitle,,0,0,0,,Gõ {\c&H00FFFF&}phím cơ nảy tanh tách{\c} bao đã tai.
+Dialogue: 2,0:00:06.80,0:00:10.40,Subtitle,,0,0,0,,Để bàn làm việc {\c&H00FFFF&}xả stress cực cuốn{\c}, bạn thấy sao?
