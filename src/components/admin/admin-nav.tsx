@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import {
   BookOpen, Boxes, Calculator, ChevronDown, ClipboardCheck, FileEdit, LayoutDashboard, Layers, Package, Printer,
   Receipt, ShieldAlert, ShoppingBag, Users,
-  Tags, Loader2, Warehouse, FileBox, Menu, X, Mic, Flame,
+  Tags, Loader2, Warehouse, FileBox, Menu, X, Mic, Flame, Wrench,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
@@ -77,6 +77,7 @@ const ALL_NAV_SECTIONS: NavSection[] = [
       { href: '/basaadmin/blog', label: 'Blog', icon: BookOpen },
       { href: '/basaadmin/blog/review', label: 'Duyệt bài', icon: ClipboardCheck, badgeKey: 'blogDrafts' },
       { href: '/basaadmin/voice', label: 'Voice Studio AI', icon: Mic },
+      { href: '/basaadmin/tools', label: 'Công cụ Staff', icon: Wrench },
     ],
   },
 ];
