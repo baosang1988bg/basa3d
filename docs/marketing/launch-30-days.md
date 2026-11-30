@@ -39,7 +39,7 @@ BaSa3D không cạnh tranh bằng cách phá giá in dạo, mà cạnh tranh b�
 
 ```
 [Kênh kéo Traffic mới]               [Kênh chuyển đổi]            [Kênh chăm sóc & Tái đặt]
-TikTok / Reels / Shorts  ──────>  Website BaSa3D.com  ──────>  Zalo Cá nhân / OA
+TikTok / Reels / Shorts  ──────>  Website BaSaIn3D.com  ──────>  Zalo Cá nhân / OA
 Group Facebook (In 3D, Setup) ──>  (/bao-gia & /tools) ──────>  Chăm sóc gửi ảnh bàn in
 Google Maps / Local SEO  ───────┘                              Khách đặt lại đơn sau
 ```

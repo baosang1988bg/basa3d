@@ -116,6 +116,13 @@ drafting a phase's decisions, before running `codex-handoff`.
 (CAC cap, channel strategy for VN, 30-day launch calendar, video hooks) tailored
 for BaSa3D's print service, tools, and `/bao-gia` capabilities.
 
+## BaSa3D Video & Content Marketing skill
+`.agents/skills/basa3d-video-in3d/SKILL.md` (mirrored at
+`.claude/skills/basa3d-video-in3d/`) quy định quy trình sản xuất video ngắn dọc
+(TikTok/Reels/Shorts 30–60s) cho BaSa3D: bảng phân cảnh 4 mốc thời gian, tạo giọng AI
+(`edge-tts`), đóng gói phụ đề/footage và chuẩn bị metadata đăng bài (`publish.md`).
+Dùng khi lên kịch bản video quảng bá tính năng web, mẹo kỹ thuật in 3D hoặc showcase sản phẩm.
+
 ## Spec Kit & `/speckit-auto` (feature mới)
 GitHub Spec Kit v1.2.2 is installed for spec-driven feature work: `.specify/` (templates,
 bash scripts, constitution at `.specify/memory/constitution.md` — derived from this file;

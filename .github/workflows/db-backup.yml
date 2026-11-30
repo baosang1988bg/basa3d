@@ -43,9 +43,18 @@ jobs:
         run: |
           set -eu
           missing=0
-          [ -n "${SUPABASE_DB_URL}" ] || { echo "::error::Secret SUPABASE_DB_URL is not set"; missing=1; }
-          [ -n "${BACKUP_ENCRYPTION_PASSPHRASE}" ] || { echo "::error::Secret BACKUP_ENCRYPTION_PASSPHRASE is not set"; missing=1; }
-          [ "${#BACKUP_ENCRYPTION_PASSPHRASE}" -ge 20 ] || { echo "::error::BACKUP_ENCRYPTION_PASSPHRASE must be at least 20 characters"; missing=1; }
+          if [ -z "${SUPABASE_DB_URL}" ]; then
+            echo "::error::Secret SUPABASE_DB_URL is not set (add in repo Settings -> Secrets and variables -> Actions)"
+            missing=1
+          fi
+
+          if [ -z "${BACKUP_ENCRYPTION_PASSPHRASE}" ]; then
+            echo "::error::Secret BACKUP_ENCRYPTION_PASSPHRASE is not set (add in repo Settings -> Secrets and variables -> Actions)"
+            missing=1
+          elif [ "${#BACKUP_ENCRYPTION_PASSPHRASE}" -lt 20 ]; then
+            echo "::error::BACKUP_ENCRYPTION_PASSPHRASE must be at least 20 characters"
+            missing=1
+          fi
           exit "${missing}"
 
       - uses: supabase/setup-cli@v3

@@ -1,0 +1,5 @@
+file 'sync_seg1.mp4'
+file 'sync_seg2.mp4'
+file 'sync_seg3.mp4'
+file 'sync_seg4.mp4'
+file 'sync_seg5.mp4'

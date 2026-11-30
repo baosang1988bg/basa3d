@@ -64,3 +64,4 @@ tools/catalog/review_state.json
 tools/catalog/basa3d_sync_cache.json
 tools/catalog/pending_drive_3mf.json
 tools/catalog/*.txt
+.backup-passphrase.txt

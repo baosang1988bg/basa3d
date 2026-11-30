@@ -1,0 +1,35 @@
+[Script Info]
+Title: BaSa3D Showcase Poop Fidget
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Header,Arial,42,&H0000FFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,4,2,8,30,30,120,1
+Style: Subtitle,Arial,36,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,4,2,2,40,40,160,1
+Style: Watermark,Arial,24,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2,1,2,30,30,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+; Watermark
+Dialogue: 0,0:00:00.00,0:00:27.00,Watermark,,0,0,0,,{\c&H00D7FF&}BaSaIn3D.com{\c&HFFFFFF&} • In 3D & Báo Giá Tức Thì
+
+; Top Hook Headers
+Dialogue: 1,0:00:00.00,0:00:06.00,Header,,0,0,0,,{\c&H00FFFF&}MÓN ĐỒ XẢ STRESS SIÊU BẮT TREND!
+Dialogue: 1,0:00:06.00,0:00:10.10,Header,,0,0,0,,{\c&H0055FF&}SWITCH BÀN PHÍM CƠ THẬT 100%
+Dialogue: 1,0:00:10.10,0:00:15.20,Header,,0,0,0,,{\c&H00FF55&}LẮP RÁP CỰC DỄ - ĐA MÀU SẮC
+Dialogue: 1,0:00:15.20,0:00:20.50,Header,,0,0,0,,{\c&H00FFFF&}IN 3D TẠI XƯỞNG BASA3D
+Dialogue: 1,0:00:20.50,0:00:27.00,Header,,0,0,0,,{\c&H00D7FF&}ĐẶT IN HOẶC TẢI FILE: BASAIN3D.COM
+
+; Voice Subtitles
+Dialogue: 2,0:00:00.10,0:00:02.28,Subtitle,,0,0,0,,Bạn đang căng thẳng khi làm việc?
+Dialogue: 2,0:00:02.28,0:00:05.98,Subtitle,,0,0,0,,{\c&H00FFFF&}Bấm thử em Emoji siêu đáng yêu này đi,{\c}\nbao đã tai luôn!
+Dialogue: 2,0:00:05.98,0:00:10.08,Subtitle,,0,0,0,,Nhìn vui nhộn vậy thôi nhưng bên trong\n{\c&H00FFFF&}là switch bàn phím cơ thật{\c}, gõ nảy tanh tách!
+Dialogue: 2,0:00:10.08,0:00:15.21,Subtitle,,0,0,0,,Chi tiết được in 3D chuẩn xác, mắt miệng tách màu rõ nét,\nlắp ráp chỉ mất vài giây là xong.
+Dialogue: 2,0:00:15.21,0:00:20.48,Subtitle,,0,0,0,,Toàn bộ được in bằng nhựa cao cấp tại xưởng BaSa3D,\nbề mặt bóng mịn, bền bỉ cực kỳ.
+Dialogue: 2,0:00:20.48,0:00:23.05,Subtitle,,0,0,0,,Vừa làm móc khóa vừa xả stress cực cuốn.
+Dialogue: 2,0:00:23.05,0:00:26.50,Subtitle,,0,0,0,,{\c&H00FFFF&}Ghé ngay BaSa3D chấm com để đặt in ngay nhé!{\c}
