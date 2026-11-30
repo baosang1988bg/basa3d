@@ -45,15 +45,21 @@ function DemoBanner({ scenario }: { scenario: DemoScenario }) {
  * MẶC ĐỊNH: Chỉ tải và hiển thị danh mục & các mẫu in đang bán.
  */
 async function CatalogTab({ role }: { role: string }) {
-  const [catalog, { items: rawCategories }] = await Promise.all([
+  const [catalog, categoriesResult] = await Promise.all([
     listCatalogProducts({
       limit: 100,
       sort: 'updated_desc',
+    }).catch((error: unknown) => {
+      console.error('[DASHBOARD_CATALOG_FAILED]', error instanceof Error ? error.message : error);
+      return { page: 1, limit: 100, hasNext: false, items: [], statusCounts: { ACTIVE: 0, DRAFT: 0, ARCHIVED: 0 } };
     }),
-    listCategories({ limit: 100 }),
+    listCategories({ limit: 100 }).catch((error: unknown) => {
+      console.error('[DASHBOARD_CATEGORIES_FAILED]', error instanceof Error ? error.message : error);
+      return { items: [], total: 0 };
+    }),
   ]);
 
-  const categories = rawCategories.map((category) => ({
+  const categories = categoriesResult.items.map((category) => ({
     id: category.id,
     label: getCategoryDisplayName(category, 'vi'),
     slug: category.slug,

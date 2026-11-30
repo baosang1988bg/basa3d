@@ -26,7 +26,15 @@ const executive = {
   filamentStock: [],
 };
 
-mock.module('../src/lib/auth/require-admin.ts', { namedExports: { requireAdmin: async () => ({ actorId: 'actor', role }) } });
+process.env.NEXT_PUBLIC_CART_ENABLED ??= 'true';
+
+mock.module('../src/lib/auth/require-admin.ts', { namedExports: {
+  requireAdmin: async () => ({ actorId: 'actor', role }),
+  requireOwner: async () => {
+    if (role !== 'OWNER') throw new Error('FORBIDDEN');
+    return { actorId: 'actor', role };
+  },
+} });
 mock.module('../src/services/dashboard.service.ts', { namedExports: {
   getOperationalMetrics: async () => { calls.operational++; return operational; },
   getFinancialMetrics: async () => { calls.financial++; return financial; },
@@ -49,29 +57,46 @@ function assertNoMoney(tree: string) {
   assert.ok(!tree.includes('Kinh doanh & Tài chính'), 'tab switcher must not render for STAFF');
 }
 
-for (const searchParams of [undefined, { tab: 'business' }, { tab: ['business', 'operations'] }, { tab: 'operations' }]) {
-  test(`STAFF ${JSON.stringify(searchParams ?? null)} → operations only, executive/financial readers never called`, async () => {
-    const tree = await render('STAFF', searchParams);
-    assert.deepEqual(calls, { operational: 1, financial: 0, executive: 0 });
-    assert.ok(tree.includes('"value":12'));
-    assertNoMoney(tree);
-  });
-}
+test('STAFF ?tab=operations → operations only, executive/financial readers never called', async () => {
+  const tree = await render('STAFF', { tab: 'operations' });
+  assert.deepEqual(calls, { operational: 1, financial: 0, executive: 0 });
+  assert.ok(tree.includes('"value":12'));
+  assertNoMoney(tree);
+});
 
-test('OWNER defaults to the business tab and loads only the executive reader', async () => {
-  const tree = await render('OWNER');
+test('STAFF ?tab=business falls back to catalog hub, executive/financial readers never called', async () => {
+  const tree = await render('STAFF', { tab: 'business' });
+  assert.deepEqual(calls, { operational: 0, financial: 0, executive: 0 });
+  assertNoMoney(tree);
+});
+
+test('STAFF default view is catalog hub, executive/financial readers never called', async () => {
+  const tree = await render('STAFF');
+  assert.deepEqual(calls, { operational: 0, financial: 0, executive: 0 });
+  assertNoMoney(tree);
+});
+
+test('OWNER ?tab=business loads the executive reader', async () => {
+  const tree = await render('OWNER', { tab: 'business' });
   assert.deepEqual(calls, { operational: 0, financial: 0, executive: 1 });
   assert.ok(tree.includes('987,7 tr₫'));
   assert.ok(tree.includes('"active":"business"'));
   assert.ok(tree.includes('"points"'));
 });
 
-test('OWNER ?tab=garbage falls back to business', async () => {
-  await render('OWNER', { tab: 'garbage' });
-  assert.deepEqual(calls, { operational: 0, financial: 0, executive: 1 });
+test('OWNER defaults to the catalog tab', async () => {
+  const tree = await render('OWNER');
+  assert.deepEqual(calls, { operational: 0, financial: 0, executive: 0 });
+  assert.ok(tree.includes('"active":"catalog"'));
 });
 
-test('OWNER ?tab=operations keeps the existing operations view (D5) without the executive reader', async () => {
+test('OWNER ?tab=garbage falls back to catalog', async () => {
+  const tree = await render('OWNER', { tab: 'garbage' });
+  assert.deepEqual(calls, { operational: 0, financial: 0, executive: 0 });
+  assert.ok(tree.includes('"active":"catalog"'));
+});
+
+test('OWNER ?tab=operations keeps the operations view (D5) without the executive reader', async () => {
   const tree = await render('OWNER', { tab: 'operations' });
   assert.deepEqual(calls, { operational: 1, financial: 1, executive: 0 });
   assert.ok(tree.includes('123.456đ'));
@@ -88,13 +113,13 @@ async function withNodeEnv<T>(value: string | undefined, run: () => Promise<T>):
 }
 
 test('?demo=normal is ignored outside `next dev` — the real executive reader runs', async () => {
-  const tree = await withNodeEnv('production', () => render('OWNER', { demo: 'normal' }));
+  const tree = await withNodeEnv('production', () => render('OWNER', { tab: 'business', demo: 'normal' }));
   assert.deepEqual(calls, { operational: 0, financial: 0, executive: 1 });
   assert.ok(!tree.includes('DỮ LIỆU GIẢ'));
 });
 
 test('?demo=normal on `next dev` as OWNER renders fake data with a banner and no DB read', async () => {
-  const tree = await withNodeEnv('development', () => render('OWNER', { demo: 'normal' }));
+  const tree = await withNodeEnv('development', () => render('OWNER', { tab: 'business', demo: 'normal' }));
   assert.deepEqual(calls, { operational: 0, financial: 0, executive: 0 });
   assert.ok(tree.includes('"scenario":"normal"'), 'demo banner rendered');
   assert.ok(!tree.includes(String(EXEC_REVENUE)));
@@ -102,7 +127,7 @@ test('?demo=normal on `next dev` as OWNER renders fake data with a banner and no
 
 test('?demo= never gives STAFF a business view, even on `next dev`', async () => {
   const tree = await withNodeEnv('development', () => render('STAFF', { tab: 'business', demo: 'normal' }));
-  assert.deepEqual(calls, { operational: 1, financial: 0, executive: 0 });
+  assert.deepEqual(calls, { operational: 0, financial: 0, executive: 0 });
   assertNoMoney(tree);
   assert.ok(!tree.includes('"scenario"'));
 });
