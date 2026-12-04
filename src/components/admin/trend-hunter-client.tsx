@@ -20,6 +20,8 @@ import {
   Eye,
   ShieldCheck,
   ShieldAlert,
+  Film,
+  ListChecks,
 } from 'lucide-react';
 import {
   CURATED_TREND_FEEDS,
@@ -29,8 +31,12 @@ import type {
   TrendWatchItem,
 } from '@/services/trend-hunter.service';
 import type { LicenseSafetyInfo } from '@/lib/trend/license-safety';
+import type { TrendShortlistDoc, TrendShortlistItem } from '@/lib/trend/trend-shortlist-parser';
+import type { TrendClipsEnvSummary, TrendClipViewItem } from '@/lib/trend/trend-clips';
 import { TREND_WATCH_STATUSES, canTransitionTrendStatus, type TrendWatchStatus } from '@/lib/trend/watch-status';
 import { Button } from '@/components/ui/button';
+import { TrendShortlistTab } from '@/components/admin/trend-shortlist-tab';
+import { TrendClipsTab } from '@/components/admin/trend-clips-tab';
 
 const STATUS_LABELS: Record<TrendWatchStatus, { label: string; color: string }> = {
   WATCHING: { label: 'Đang theo dõi', color: 'bg-blue-500/10 text-blue-600 border-blue-200 dark:border-blue-800' },
@@ -39,8 +45,48 @@ const STATUS_LABELS: Record<TrendWatchStatus, { label: string; color: string }> 
   ARCHIVED: { label: 'Đã lưu trữ', color: 'bg-muted text-muted-foreground border-border' },
 };
 
-export function TrendHunterClient({ initialItems = [], loadError = null }: { initialItems?: TrendWatchItem[]; loadError?: string | null }) {
-  const [activeTab, setActiveTab] = useState<'feeds' | 'capture' | 'watchlist'>('feeds');
+type TrendHunterTab = 'shortlist' | 'clips' | 'feeds' | 'capture' | 'watchlist';
+
+const VALID_TABS: readonly TrendHunterTab[] = ['shortlist', 'clips', 'feeds', 'capture', 'watchlist'];
+
+const DEFAULT_CLIPS_ENV: TrendClipsEnvSummary = {
+  localWorkspaceAvailable: false,
+  cloudConfigured: false,
+  syncedCount: 0,
+  totalCount: 0,
+};
+
+export function TrendHunterClient({
+  initialItems = [],
+  loadError = null,
+  initialShortlists = [],
+  initialClips = [],
+  clipsEnv = DEFAULT_CLIPS_ENV,
+}: {
+  initialItems?: TrendWatchItem[];
+  loadError?: string | null;
+  initialShortlists?: TrendShortlistDoc[];
+  initialClips?: TrendClipViewItem[];
+  clipsEnv?: TrendClipsEnvSummary;
+}) {
+  const defaultTab: TrendHunterTab = initialShortlists.length > 0 ? 'shortlist' : 'feeds';
+  const [activeTab, setActiveTabState] = useState<TrendHunterTab>(defaultTab);
+
+  function setActiveTab(nextTab: TrendHunterTab) {
+    setActiveTabState(nextTab);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', nextTab);
+      window.history.replaceState(null, '', url.toString());
+    }
+  }
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get('tab');
+    if (param && (VALID_TABS as readonly string[]).includes(param)) {
+      setActiveTabState(param as TrendHunterTab);
+    }
+  }, []);
   const [urlInput, setUrlInput] = useState('');
   const [capturing, setCapturing] = useState(false);
   const [captureError, setCaptureError] = useState<string | null>(null);
@@ -252,6 +298,64 @@ export function TrendHunterClient({ initialItems = [], loadError = null }: { ini
     return true;
   });
 
+  const shortlistTotalCount = initialShortlists[0]
+    ? initialShortlists[0].commercialModels.length + initialShortlists[0].referenceNcModels.length
+    : 0;
+
+  const watchlistUrlSet = new Set(
+    watchlist.map((item) => item.sourceUrl.trim().replace(/\/+$/, '').toLowerCase()),
+  );
+
+  async function saveShortlistItemToWatchlist(item: TrendShortlistItem): Promise<{ id: string }> {
+    const res = await fetch('/api/admin/trend-hunter/items', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sourceUrl: item.sourceUrl,
+        platform: item.platform,
+        title: item.title,
+        author: item.author,
+        license: item.license,
+        licenseSource: 'PAGE_DATA',
+        categoryTag: item.group.slice(0, 64),
+        notes: item.remixHint
+          ? `${item.remixHint} · Shortlist mẫu xu hướng`
+          : item.section === 'REFERENCE_NC'
+            ? 'Mẫu NC chỉ tham khảo từ Shortlist — không bán thương mại'
+            : 'Mẫu thương mại đã kiểm giấy phép từ Shortlist',
+      }),
+    });
+    const json = await res.json().catch(() => null);
+    if (!res.ok) {
+      if (res.status === 409) {
+        const existing = watchlist.find(
+          (w) => w.sourceUrl.trim().replace(/\/+$/, '').toLowerCase() === item.sourceUrl.trim().replace(/\/+$/, '').toLowerCase(),
+        );
+        if (existing) return { id: existing.id };
+      }
+      throw new Error(json?.message || 'Không thể lưu mẫu vào Watchlist (kiểm tra migration trend_watch_items).');
+    }
+    await fetchWatchlist();
+    return { id: json.data.id as string };
+  }
+
+  async function handleConvertShortlistItem(item: TrendShortlistItem) {
+    if (!item.licenseSafety.canDirectSell) return;
+    const saved = await saveShortlistItemToWatchlist(item);
+    openProductForm({
+      id: saved.id,
+      title: item.title,
+      sourceUrl: item.sourceUrl,
+      license: item.license,
+      licenseSafety: item.licenseSafety,
+      notes: item.remixHint
+        ? `${item.remixHint} (${item.author ? `Thiết kế: ${item.author}` : item.sourceUrl})`
+        : item.author
+          ? `Thiết kế: ${item.author} (${item.license}) · ${item.sourceUrl}`
+          : `Mẫu xu hướng (${item.license}) · ${item.sourceUrl}`,
+    });
+  }
+
   return (
     <div className="space-y-6">
       {/* Top Header & Quick Capture Bar */}
@@ -270,7 +374,25 @@ export function TrendHunterClient({ initialItems = [], loadError = null }: { ini
             </h1>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant={activeTab === 'shortlist' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setActiveTab('shortlist')}
+              className="gap-1.5"
+            >
+              <ListChecks className="size-4" />
+              Mẫu Xu Hướng ({shortlistTotalCount})
+            </Button>
+            <Button
+              variant={activeTab === 'clips' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setActiveTab('clips')}
+              className="gap-1.5"
+            >
+              <Film className="size-4" />
+              Kho Clip ({initialClips.length})
+            </Button>
             <Button
               variant={activeTab === 'feeds' ? 'default' : 'outline'}
               size="sm"
@@ -341,6 +463,24 @@ export function TrendHunterClient({ initialItems = [], loadError = null }: { ini
           )}
         </div>
       </div>
+
+      {/* TAB 0A: CURATED SEASONAL SHORTLISTS */}
+      {activeTab === 'shortlist' && (
+        <TrendShortlistTab
+          docs={initialShortlists}
+          watchlistUrls={watchlistUrlSet}
+          onSaveToWatchlist={async (item) => {
+            await saveShortlistItemToWatchlist(item);
+          }}
+          onConvertToProduct={handleConvertShortlistItem}
+          onOpenWatchlist={() => setActiveTab('watchlist')}
+        />
+      )}
+
+      {/* TAB 0B: VERTICAL 9:16 TREND CLIPS */}
+      {activeTab === 'clips' && (
+        <TrendClipsTab initialClips={initialClips} initialEnv={clipsEnv} />
+      )}
 
       {/* TAB 1: CURATED FEEDS */}
       {activeTab === 'feeds' && (
