@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "test:db:setup": "tsx scripts/test-db-setup.ts",
     "db:check-migrations": "node --env-file=.env scripts/check-migrations.mjs",
+    "trend:sync-clips": "tsx scripts/sync-trend-clips.mjs",
     "catalog": "python tools/catalog/server.py",
     "test:e2e": "playwright test",
     "check:arch": "node scripts/check-arch.mjs",

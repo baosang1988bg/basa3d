@@ -34,6 +34,9 @@ const PROTECTED_ROUTES: ProtectedRoute[] = [
   { method: 'POST', path: '/api/admin/pricing/parse-3mf', minRole: 'STAFF' },
   // Phase 13: MakerWorld URL resolver — STAFF/OWNER only, mirrors parse-3mf's auth boundary.
   { method: 'POST', path: '/api/admin/pricing/resolve-makerworld', minRole: 'STAFF' },
+  // Trend Clips Viewer — internal admin/staff marketing media endpoints.
+  { method: 'GET', path: '/api/admin/trend-hunter/clips', minRole: 'STAFF' },
+  { method: 'GET', path: '/api/admin/trend-hunter/clips/media?slug=missing-clip&kind=video', minRole: 'STAFF' },
   { method: 'GET', path: '/api/audit-logs', minRole: 'OWNER' }, // ADR-0011 boundary #4: audit log viewer.
   { method: 'POST', path: '/api/categories', minRole: 'STAFF' },
   { method: 'GET', path: '/api/custom-requests', minRole: 'STAFF' },

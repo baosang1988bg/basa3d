@@ -19,5 +19,7 @@ test('report-only CSP allows only the privacy-enhanced YouTube embed domain (Pha
   const csp = new Map(securityHeaders.map((header) => [header.key.toLowerCase(), header.value])).get('content-security-policy-report-only') ?? '';
   const frameSrc = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('frame-src'));
   assert.equal(frameSrc, 'frame-src https://www.youtube-nocookie.com');
+  const mediaSrc = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('media-src'));
+  assert.equal(mediaSrc, "media-src 'self' https://*.supabase.co blob:");
   assert.ok(csp.includes("frame-ancestors 'none'"));
 });

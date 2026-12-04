@@ -36,3 +36,7 @@ coverage
 /.stl-import
 /.stl-import-test
 /scratch
+
+# Local marketing video workspaces (heavy raw/final MP4s synced selectively to Supabase Storage)
+/projects/video
+/media

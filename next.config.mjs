@@ -18,6 +18,8 @@ const contentSecurityPolicyReportOnly = [
   "img-src 'self' data: blob: https://*.supabase.co https://img.vietqr.io https://*.bblmw.com https://image.makerworld.com https://3dprintingindustry.com https://*.3dprintingindustry.com https://all3dp.com https://*.all3dp.com https://hackaday.com https://*.hackaday.com https://*.wp.com https://i.ytimg.com https://media.printables.com https://cdn.thingiverse.com",
   // Phase 54.2: YouTube embeds in blog posts (privacy-enhanced domain only).
   "frame-src https://www.youtube-nocookie.com",
+  // Trend Clips Viewer: allow local Range streaming + signed Supabase Storage video URLs.
+  "media-src 'self' https://*.supabase.co blob:",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com",
   "frame-ancestors 'none'",
@@ -81,6 +83,15 @@ const nextConfig = {
   // `next dev` starts). NEXT_DIST_DIR isolates the test build into `.next-test` so the two never
   // touch the same directory.
   distDir: process.env.NEXT_DIST_DIR || '.next',
+  // Keep lightweight marketing shortlists & clip manifest in Vercel serverless bundles,
+  // while explicitly excluding heavy local video workspaces (~385 MB).
+  outputFileTracingIncludes: {
+    '/basaadmin/trend-hunter': ['./docs/marketing/**'],
+    '/api/admin/trend-hunter/clips': ['./docs/marketing/**'],
+  },
+  outputFileTracingExcludes: {
+    '*': ['./projects/video/**', './media/**'],
+  },
   images: {
     remotePatterns: [
       ...(supabaseHostname
