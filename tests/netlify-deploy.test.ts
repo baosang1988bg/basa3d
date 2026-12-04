@@ -66,6 +66,9 @@ test('off Netlify, x-nf-client-connection-ip is attacker-controlled and ignored'
 
 test('Netlify scheduled cleanup keeps the exact vercel.json cron schedule and path', () => {
   const vercel = JSON.parse(readFileSync('vercel.json', 'utf8')) as { crons: { path: string; schedule: string }[] };
+  // Vercel Hobby plan hard-caps projects at 2 cron jobs (ADR-0061); trend snapshots piggyback on cleanup-orphan-uploads on Vercel.
+  assert.ok(vercel.crons.length <= 2, `vercel.json has ${vercel.crons.length} crons; Vercel Hobby allows at most 2`);
+
   const cron = vercel.crons.find((entry) => entry.path === '/api/cron/cleanup-orphan-uploads');
   assert.ok(cron, 'vercel.json cron entry missing');
   assert.equal(netlifyCronConfig.schedule, cron.schedule);
@@ -76,11 +79,9 @@ test('Netlify scheduled cleanup keeps the exact vercel.json cron schedule and pa
   assert.equal(netlifyDailyNewsConfig.schedule, newsCron.schedule);
   assert.equal(resolveDailyNewsTarget({ URL: 'https://basa3d.netlify.app' }), `https://basa3d.netlify.app${newsCron.path}`);
 
-  // ADR-0063: trend snapshots — same schedule; Netlify asks for a smaller batch (30s function limit).
-  const trendCron = vercel.crons.find((entry) => entry.path === '/api/cron/trend-snapshots');
-  assert.ok(trendCron, 'vercel.json trend-snapshots cron entry missing');
-  assert.equal(netlifyTrendConfig.schedule, trendCron.schedule);
-  assert.equal(resolveTrendTarget({ URL: 'https://basa3d.netlify.app' }), `https://basa3d.netlify.app${trendCron.path}?limit=15&budgetMs=20000`);
+  // ADR-0063: Netlify keeps its standalone trend-snapshots scheduled function (smaller batch for 30s limit).
+  assert.equal(netlifyTrendConfig.schedule, '30 3 * * *');
+  assert.equal(resolveTrendTarget({ URL: 'https://basa3d.netlify.app' }), 'https://basa3d.netlify.app/api/cron/trend-snapshots?limit=15&budgetMs=20000');
   assert.equal(resolveTrendTarget({}), null);
 });
 
