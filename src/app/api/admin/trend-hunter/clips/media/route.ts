@@ -1,10 +1,9 @@
-import { createReadStream } from 'node:fs';
-import { Readable } from 'node:stream';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/auth/require-admin';
 import { apiError } from '@/lib/api';
-import { parseByteRange, SAFE_CLIP_SLUG_RE } from '@/lib/trend/trend-clips';
+import { SAFE_CLIP_SLUG_RE } from '@/lib/trend/trend-clips';
+import { buildLocalMediaResponse } from '@/lib/trend/trend-media-response';
 import { resolveSafeLocalClipFile } from '@/services/trend-media.service';
 
 export const runtime = 'nodejs';
@@ -41,36 +40,7 @@ export async function GET(request: Request) {
     }
 
     const forceDownload = parsed.data.download === '1' || parsed.data.download === 'true';
-    const baseHeaders = new Headers({
-      'Content-Type': file.contentType,
-      'Accept-Ranges': 'bytes',
-      'Cache-Control': 'private, max-age=300',
-      'X-Content-Type-Options': 'nosniff',
-    });
-
-    if (forceDownload) {
-      const safeName = file.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
-      baseHeaders.set('Content-Disposition', `attachment; filename="${safeName}"`);
-    }
-
-    const rangeResult = parseByteRange(request.headers.get('range'), file.sizeBytes);
-    if (rangeResult.kind === 'unsatisfiable') {
-      baseHeaders.set('Content-Range', `bytes */${file.sizeBytes}`);
-      return new Response(null, { status: 416, headers: baseHeaders });
-    }
-
-    if (rangeResult.kind === 'partial') {
-      const { start, end } = rangeResult;
-      const chunkLength = end - start + 1;
-      baseHeaders.set('Content-Range', `bytes ${start}-${end}/${file.sizeBytes}`);
-      baseHeaders.set('Content-Length', String(chunkLength));
-      const stream = Readable.toWeb(createReadStream(file.absPath, { start, end })) as ReadableStream;
-      return new Response(stream, { status: 206, headers: baseHeaders });
-    }
-
-    baseHeaders.set('Content-Length', String(file.sizeBytes));
-    const stream = Readable.toWeb(createReadStream(file.absPath)) as ReadableStream;
-    return new Response(stream, { status: 200, headers: baseHeaders });
+    return buildLocalMediaResponse(request, file, forceDownload);
   } catch (error) {
     return apiError(error);
   }

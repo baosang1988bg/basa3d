@@ -359,19 +359,21 @@ export function TrendHunterClient({
   return (
     <div className="space-y-6">
       {/* Top Header & Quick Capture Bar */}
-      <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 p-6 shadow-sm">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                <Flame className="size-4 text-amber-500" />
-                Trend Radar
-              </span>
-              <span className="text-xs text-muted-foreground">Săn mẫu hot in 3D đón đầu thị trường</span>
+      <div className="min-w-0 rounded-2xl border border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 p-5 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                  <Flame className="size-4 text-amber-500" />
+                  Trend Radar
+                </span>
+                <span className="text-xs text-muted-foreground">Săn mẫu hot in 3D đón đầu thị trường</span>
+              </div>
+              <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                Trung Tâm Săn Mẫu Trend
+              </h1>
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-              Trung Tâm Săn Mẫu Trend
-            </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

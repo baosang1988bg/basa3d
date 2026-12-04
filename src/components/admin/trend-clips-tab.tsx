@@ -294,7 +294,7 @@ export function TrendClipsTab({ initialClips, initialEnv }: TrendClipsTabProps) 
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredClips.map((clip) => {
+          {filteredClips.map((clip, idx) => {
             const catMeta = CATEGORY_META[clip.category];
             const hasCopyable = Boolean(clip.captions[0] || clip.voiceScript || clip.hashtags.length);
             const isCopied = copiedSlug === clip.slug;
@@ -302,7 +302,7 @@ export function TrendClipsTab({ initialClips, initialEnv }: TrendClipsTabProps) 
             return (
               <div
                 key={clip.slug}
-                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
               >
                 {/* Vertical Poster Thumbnail */}
                 <button
@@ -315,7 +315,7 @@ export function TrendClipsTab({ initialClips, initialEnv }: TrendClipsTabProps) 
                     <img
                       src={clip.previewUrl}
                       alt={clip.title}
-                      loading="lazy"
+                      loading={idx < 4 ? 'eager' : 'lazy'}
                       className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   ) : (

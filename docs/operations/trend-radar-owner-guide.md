@@ -207,3 +207,15 @@ Mọi thao tác tạo / đổi trạng thái / xoá / chuyển thành sản ph�
 | Cron trả 401 | Sai/thiếu `CRON_SECRET` | §3, §4 |
 | Không xoá được mẫu (403) | Tài khoản STAFF | Dùng *Lưu trữ* hoặc nhờ OWNER |
 | Tìm sản phẩm báo lỗi / `/products?q=` lỗi 500 | Chưa chạy migration `20261126000000_storefront_search_fold.sql` | §2 |
+
+## 12. Khu vực xem Shortlist Mẫu Xu Hướng & Kho Clip 9:16
+
+Trang `/basaadmin/trend-hunter` có thêm 2 tab đầu tiên:
+
+1. **Mẫu Xu Hướng (`?tab=shortlist`)**: Tự động đọc các file `docs/marketing/trend-models-*.md` (mới nhất hiện đầu). Lọc theo bản quyền (`Được bán` / `Tham khảo NC`) và nhóm mùa vụ (`Noel`, `Hộp quà Tết`, `Rồng khớp`…). Mẫu NC bị khóa nút **Đăng bán** (chỉ mở nguồn hoặc lưu tham khảo vào Watchlist).
+2. **Kho Clip (`?tab=clips`)**: Hiển thị các clip dọc 9:16 thành phẩm từ `projects/video/` kèm bộ đăng bài (`publish.md`: Copy Caption, Copy Hashtag, kịch bản lồng tiếng AI, tải file MP4).
+   - **Chế độ Hybrid:** Trên máy xưởng (`npm run dev`), clip phát trực tiếp từ ổ cứng qua HTTP `206 Partial Content`. Trên Vercel (nơi `projects/video/` đã được loại trừ trong `.vercelignore` để giữ bundle nhẹ), clip phát bằng Signed URL (1 giờ) từ bucket riêng tư `marketing-videos`.
+   - **Đồng bộ clip mới lên Vercel/điện thoại nhân viên:**
+     1. Chạy migration `supabase/migrations/20261204000000_marketing_videos_bucket.sql` (kiểm tra bằng `npm run db:check-migrations`).
+     2. Chạy `npm run trend:sync-clips` từ máy xưởng (hoặc bấm nút **Đồng bộ Cloud** ngay trên tab **Kho Clip** khi mở ở máy local).
+     3. Commit file manifest `docs/marketing/trend-clips.json` nếu có thêm clip mới.

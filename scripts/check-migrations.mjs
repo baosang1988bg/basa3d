@@ -22,6 +22,7 @@ const PROBES = [
   { migration: '20261124000000_trend_watch_items', sql: "select to_regclass('public.trend_watch_items') is not null as ok" },
   { migration: '20261125000000_trend_radar_upgrades', sql: "select exists (select 1 from information_schema.columns where table_schema='public' and table_name='trend_watch_items' and column_name='product_id') as ok" },
   { migration: '20261126000000_storefront_search_fold', sql: "select exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='basa3d_search_fold') as ok" },
+  { migration: '20261204000000_marketing_videos_bucket', sql: "select exists (select 1 from storage.buckets where id='marketing-videos') as ok" },
 ];
 
 const url = process.env.DATABASE_URL;

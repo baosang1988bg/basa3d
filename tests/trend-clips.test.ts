@@ -9,6 +9,7 @@ import {
   resolvePathInsideRoot,
   scanLocalTrendClips,
 } from '../src/lib/trend/trend-clips';
+import { buildLocalMediaResponse } from '../src/lib/trend/trend-media-response';
 import { resolveSafeLocalClipFile } from '../src/services/trend-media.service';
 
 test('scanLocalTrendClips selects the 11 finished clips and excludes raw/draft directories', () => {
@@ -93,4 +94,39 @@ test('parseByteRange handles full, partial, open-ended, suffix, and unsatisfiabl
   assert.deepEqual(parseByteRange('bytes=1000-1200', 1000), { kind: 'unsatisfiable' });
   assert.deepEqual(parseByteRange('bytes=500-100', 1000), { kind: 'unsatisfiable' });
   assert.deepEqual(parseByteRange('items=0-10', 1000), { kind: 'unsatisfiable' });
+});
+
+test('buildLocalMediaResponse streams HTTP 206 partial MP4 bytes, 416 out-of-range, and attachment headers', async () => {
+  const file = resolveSafeLocalClipFile('keychain-custom-plate', 'video');
+  assert.ok(file);
+
+  // 1. HTTP 206 Partial Content for first 1024 bytes (MP4 ftyp box)
+  const partialReq = new Request('http://localhost/api/admin/trend-hunter/clips/media?slug=keychain-custom-plate&kind=video', {
+    headers: { Range: 'bytes=0-1023' },
+  });
+  const partialRes = buildLocalMediaResponse(partialReq, file, false);
+  assert.equal(partialRes.status, 206);
+  assert.equal(partialRes.headers.get('accept-ranges'), 'bytes');
+  assert.equal(partialRes.headers.get('content-type'), 'video/mp4');
+  assert.equal(partialRes.headers.get('content-length'), '1024');
+  assert.equal(partialRes.headers.get('content-range'), `bytes 0-1023/${file.sizeBytes}`);
+  assert.equal(partialRes.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(partialRes.headers.get('content-disposition'), null);
+  const chunk = Buffer.from(await partialRes.arrayBuffer());
+  assert.equal(chunk.byteLength, 1024);
+  assert.ok(chunk.subarray(4, 8).toString('ascii') === 'ftyp', 'Expected valid MP4 ftyp header bytes');
+
+  // 2. HTTP 206 with download=1 attaches safe filename
+  const downloadRes = buildLocalMediaResponse(partialReq, file, true);
+  assert.equal(downloadRes.status, 206);
+  assert.equal(downloadRes.headers.get('content-disposition'), 'attachment; filename="video_moc_khoa_bien_so.mp4"');
+  await downloadRes.arrayBuffer();
+
+  // 3. HTTP 416 Range Not Satisfiable
+  const badRangeReq = new Request('http://localhost/api/admin/trend-hunter/clips/media?slug=keychain-custom-plate&kind=video', {
+    headers: { Range: `bytes=${file.sizeBytes + 100}-` },
+  });
+  const unsatisfiableRes = buildLocalMediaResponse(badRangeReq, file, false);
+  assert.equal(unsatisfiableRes.status, 416);
+  assert.equal(unsatisfiableRes.headers.get('content-range'), `bytes */${file.sizeBytes}`);
 });

@@ -115,9 +115,9 @@ export function TrendShortlistTab({
   return (
     <div className="space-y-6">
       {/* Header & Wave Selector */}
-      <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <div className="min-w-0 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
                 <Flame className="size-3.5" />
@@ -141,11 +141,11 @@ export function TrendShortlistTab({
                 </select>
               )}
             </div>
-            <h2 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+            <h2 className="break-words text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
               {activeDoc.title}
             </h2>
             {activeDoc.updatedNote && (
-              <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+              <p className="max-w-3xl break-words text-xs leading-relaxed text-muted-foreground">
                 {activeDoc.updatedNote}
               </p>
             )}
@@ -323,15 +323,15 @@ export function TrendShortlistTab({
             return (
               <div
                 key={item.id}
-                className={`flex flex-col justify-between rounded-xl border p-4 shadow-sm transition-colors ${
+                className={`flex min-w-0 flex-col justify-between rounded-xl border p-4 shadow-sm transition-colors ${
                   isCommercial
                     ? 'border-border bg-card hover:border-primary/40'
                     : 'border-rose-200/70 bg-rose-500/[0.02] dark:border-rose-900/60'
                 }`}
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold text-foreground">
+                    <span className="min-w-0 truncate rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold text-foreground">
                       {item.group}
                     </span>
                     <span
@@ -342,7 +342,7 @@ export function TrendShortlistTab({
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 text-sm font-bold leading-snug text-foreground">
+                  <h3 className="mt-2.5 break-words text-sm font-bold leading-snug text-foreground">
                     {item.title}
                   </h3>
 
@@ -433,11 +433,11 @@ export function TrendShortlistTab({
 
       {/* Manual Links Section (Cloudflare-gated platforms) */}
       {activeDoc.manualLinks.length > 0 && (
-        <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+        <div className="min-w-0 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
-              <Compass className="size-4 text-primary" />
-              Kênh Tự Mở Trực Tiếp (MakerWorld / Printables / Cults3D)
+              <Compass className="size-4 shrink-0 text-primary" />
+              <span>Kênh Tự Mở Trực Tiếp (MakerWorld / Printables / Cults3D)</span>
             </h3>
             <span className="text-[11px] text-muted-foreground">
               Mở tìm mẫu 3MF rồi copy link dán lên thanh &quot;Phân Tích &amp; Bắt Mẫu&quot; phía trên.
@@ -451,7 +451,7 @@ export function TrendShortlistTab({
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-2 rounded-lg border border-border bg-background/80 px-3 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-accent/50"
+                className="group flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-lg border border-border bg-background/80 px-3 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-accent/50"
               >
                 <div className="min-w-0">
                   <p className="truncate font-semibold group-hover:text-primary">{link.label}</p>
